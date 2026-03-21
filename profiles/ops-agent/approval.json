@@ -1,0 +1,17 @@
+{
+  "profile": "ops-agent",
+  "rules": [
+    {
+      "condition": "capability == read",
+      "approval": "none"
+    },
+    {
+      "condition": "capability in [write, communicate]",
+      "approval": "operator"
+    },
+    {
+      "condition": "capability == execute",
+      "approval": "owner"
+    }
+  ]
+}

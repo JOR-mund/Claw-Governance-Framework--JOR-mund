@@ -1,0 +1,10 @@
+{
+  "profile": "personal",
+  "max_context_tokens": 8000,
+  "phases": ["understand", "plan", "respond"],
+  "ranking_weights": {
+    "recency": 0.4,
+    "relevance": 0.4,
+    "priority": 0.2
+  }
+}

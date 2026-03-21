@@ -1,0 +1,7 @@
+{
+  "profile": "local-dev",
+  "default_track": "fast",
+  "budget": "medium",
+  "prefer_kinds": ["task_goal", "constraint", "execution_record"],
+  "semantic": false
+}

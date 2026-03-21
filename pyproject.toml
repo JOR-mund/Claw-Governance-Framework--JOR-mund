@@ -1,0 +1,37 @@
+[project]
+name = "cgf-claw-framework"
+version = "0.1.0"
+description = "Host-agnostic governance framework for Claw-based local agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["agent", "governance", "claw", "policy", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+
+[project.urls]
+Homepage = "https://github.com/JOR-mund/cgf-claw-framework"
+Issues = "https://github.com/JOR-mund/cgf-claw-framework/issues"
+
+[tool.unittest]
+start-dir = "tests"
+
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"simple_agent.py" = ["E402"]
+"scripts/demo_smoke.py" = ["E402"]

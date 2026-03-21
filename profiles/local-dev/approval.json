@@ -1,0 +1,7 @@
+{
+  "profile": "local-dev",
+  "rules": [
+    {"condition": "capability == read", "approval": "none"},
+    {"condition": "capability == execute", "approval": "operator"}
+  ]
+}

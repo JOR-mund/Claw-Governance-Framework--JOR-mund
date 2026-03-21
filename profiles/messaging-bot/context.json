@@ -1,0 +1,12 @@
+{
+  "profile": "messaging-bot",
+  "default_track": "deep",
+  "budget": "medium",
+  "prefer_kinds": [
+    "task_goal",
+    "constraint",
+    "final_draft",
+    "recent_evidence"
+  ],
+  "semantic": false
+}

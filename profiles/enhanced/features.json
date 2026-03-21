@@ -1,0 +1,9 @@
+{
+  "layer": "enhanced",
+  "notes": "Higher-quality mode: enable semantic relevance through an adapter-provided embedding backend while keeping lifecycle controls on.",
+  "overrides": {
+    "semantic": {
+      "provider": "adapter"
+    }
+  }
+}

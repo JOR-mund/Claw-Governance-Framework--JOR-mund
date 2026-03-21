@@ -1,0 +1,11 @@
+{
+  "profile": "safe-local-assistant",
+  "default_track": "fast",
+  "budget": "tight",
+  "prefer_kinds": [
+    "task_goal",
+    "constraint",
+    "recent_evidence"
+  ],
+  "semantic": false
+}

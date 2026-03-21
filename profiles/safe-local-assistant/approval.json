@@ -1,0 +1,17 @@
+{
+  "profile": "safe-local-assistant",
+  "rules": [
+    {
+      "condition": "capability == read",
+      "approval": "none"
+    },
+    {
+      "condition": "capability == write",
+      "approval": "operator"
+    },
+    {
+      "condition": "capability in [execute, communicate]",
+      "approval": "deny"
+    }
+  ]
+}

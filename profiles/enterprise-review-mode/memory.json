@@ -1,0 +1,12 @@
+{
+  "profile": "enterprise-review-mode",
+  "backend": "sqlite_or_jsonl",
+  "sensitivity": "strict",
+  "ttl_defaults": {
+    "user": 90,
+    "project": 90,
+    "episodic": 14,
+    "inference": 7
+  },
+  "allow_inference_memory": true
+}

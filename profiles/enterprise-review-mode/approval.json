@@ -1,0 +1,17 @@
+{
+  "profile": "enterprise-review-mode",
+  "rules": [
+    {
+      "condition": "capability == read",
+      "approval": "none"
+    },
+    {
+      "condition": "capability in [write, execute]",
+      "approval": "owner"
+    },
+    {
+      "condition": "capability == communicate",
+      "approval": "dual_control"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "handshake": {"capabilities": ["read"]},
+  "expected_supports": {"semantic_relevance": false}
+}

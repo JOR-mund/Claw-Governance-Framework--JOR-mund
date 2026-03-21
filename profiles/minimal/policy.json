@@ -1,0 +1,9 @@
+{
+  "profile": "minimal",
+  "default_effect": "deny",
+  "rules": [
+    {"capability": "read", "effect": "allow", "risk": "low"},
+    {"capability": "write", "effect": "deny", "risk": "medium"},
+    {"capability": "execute", "effect": "deny", "risk": "high"}
+  ]
+}

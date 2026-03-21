@@ -1,0 +1,24 @@
+[
+  {
+    "kind": "constraint",
+    "content": "Stay inside workspace/** and require evidence for factual claims.",
+    "priority": 5,
+    "phases": ["understand", "plan", "respond"],
+    "updated_at": "2026-03-21T00:00:00Z"
+  },
+  {
+    "kind": "evidence",
+    "content": "Tool output confirms pytest passed with 42 tests.",
+    "priority": 4,
+    "phases": ["postcheck", "respond"],
+    "updated_at": "2026-03-21T00:05:00Z"
+  },
+  {
+    "kind": "history",
+    "content": "Earlier brainstorming about alternate implementations.",
+    "priority": 1,
+    "phases": ["plan"],
+    "stale": true,
+    "updated_at": "2026-03-20T20:00:00Z"
+  }
+]

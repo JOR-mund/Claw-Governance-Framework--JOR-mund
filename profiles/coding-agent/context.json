@@ -1,0 +1,12 @@
+{
+  "profile": "coding-agent",
+  "default_track": "deep",
+  "budget": "medium",
+  "prefer_kinds": [
+    "task_goal",
+    "constraint",
+    "execution_record",
+    "project_memory"
+  ],
+  "semantic": false
+}

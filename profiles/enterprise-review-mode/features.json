@@ -1,0 +1,12 @@
+{
+  "layer": "enhanced",
+  "notes": "Review-heavy enterprise profile with semantic retrieval and strict approval defaults.",
+  "overrides": {
+    "semantic": {
+      "enabled": true
+    },
+    "memory": {
+      "backend": "sqlite_or_jsonl"
+    }
+  }
+}

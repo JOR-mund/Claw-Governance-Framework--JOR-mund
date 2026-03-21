@@ -1,0 +1,8 @@
+{
+  "profile": "minimal",
+  "backend": "memory_only",
+  "sensitivity": "low",
+  "default_namespace": "default",
+  "ttl_defaults": {"project": 0, "episodic": 0, "inference": 0},
+  "allow_inference_memory": false
+}

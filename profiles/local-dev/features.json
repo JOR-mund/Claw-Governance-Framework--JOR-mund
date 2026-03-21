@@ -1,0 +1,8 @@
+{
+  "layer": "base",
+  "notes": "Local developer profile: fast reads, guarded execution, and pragmatic defaults for iteration.",
+  "overrides": {
+    "memory": {"backend": "sqlite_or_jsonl"},
+    "context": {"semantic_ranking": false}
+  }
+}

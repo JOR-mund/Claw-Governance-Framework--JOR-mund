@@ -1,0 +1,11 @@
+{
+  "profile": "safe-local-assistant",
+  "backend": "jsonl",
+  "sensitivity": "strict",
+  "ttl_defaults": {
+    "user": 90,
+    "project": 30,
+    "episodic": 7
+  },
+  "allow_inference_memory": false
+}

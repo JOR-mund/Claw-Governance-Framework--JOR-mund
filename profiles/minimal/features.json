@@ -1,0 +1,5 @@
+{
+  "layer": "minimal",
+  "notes": "Lowest-cost mode: no durable memory, no semantic relevance, keep only lightweight context selection and compression.",
+  "overrides": {}
+}

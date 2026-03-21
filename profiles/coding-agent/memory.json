@@ -1,0 +1,11 @@
+{
+  "profile": "coding-agent",
+  "backend": "sqlite_or_jsonl",
+  "sensitivity": "medium",
+  "ttl_defaults": {
+    "project": 30,
+    "episodic": 14,
+    "inference": 7
+  },
+  "allow_inference_memory": true
+}

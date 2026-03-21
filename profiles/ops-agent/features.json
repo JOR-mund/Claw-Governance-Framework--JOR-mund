@@ -1,0 +1,12 @@
+{
+  "layer": "enhanced",
+  "notes": "Operational profile with deep-track bias, semantic retrieval optional, and strict audit expectations.",
+  "overrides": {
+    "semantic": {
+      "enabled": true
+    },
+    "context": {
+      "semantic_ranking": true
+    }
+  }
+}

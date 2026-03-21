@@ -1,0 +1,12 @@
+{
+  "layer": "base",
+  "notes": "Workspace coding profile with guarded write and allowlisted execute.",
+  "overrides": {
+    "memory": {
+      "backend": "sqlite_or_jsonl"
+    },
+    "context": {
+      "semantic_ranking": false
+    }
+  }
+}

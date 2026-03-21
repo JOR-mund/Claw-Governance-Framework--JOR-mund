@@ -1,0 +1,8 @@
+{
+  "profile": "enterprise",
+  "backend": "sqlite_or_jsonl",
+  "sensitivity": "high",
+  "default_namespace": "default",
+  "ttl_defaults": {"project": 90, "episodic": 30, "inference": 14},
+  "allow_inference_memory": true
+}

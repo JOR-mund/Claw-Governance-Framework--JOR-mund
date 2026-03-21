@@ -1,0 +1,9 @@
+{
+  "host": "qclaw",
+  "cgf_capability_map": {
+    "workspace.read": "read",
+    "workspace.write": "write",
+    "runner.exec": "execute",
+    "channel.send": "communicate"
+  }
+}

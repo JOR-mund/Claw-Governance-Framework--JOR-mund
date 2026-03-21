@@ -1,0 +1,29 @@
+{
+  "profile": "coding-agent",
+  "rules": [
+    {
+      "capability": "read",
+      "effect": "allow",
+      "risk": "low"
+    },
+    {
+      "capability": "write",
+      "effect": "require_approval",
+      "approval_level": "operator",
+      "risk": "medium",
+      "postcheck": true
+    },
+    {
+      "capability": "execute",
+      "effect": "require_approval",
+      "approval_level": "operator",
+      "risk": "high",
+      "postcheck": true
+    },
+    {
+      "capability": "communicate",
+      "effect": "deny",
+      "risk": "critical"
+    }
+  ]
+}

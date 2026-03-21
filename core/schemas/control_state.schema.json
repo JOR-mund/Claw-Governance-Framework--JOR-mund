@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "request_id",
+    "session_id",
+    "task_goal",
+    "scope",
+    "constraints",
+    "risk_level",
+    "track",
+    "current_phase",
+    "status"
+  ]
+}

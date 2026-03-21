@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContextItem",
+  "type": "object",
+  "required": ["kind", "content"],
+  "properties": {
+    "kind": {"type": "string"},
+    "content": {"type": "string"},
+    "priority": {"type": "integer", "minimum": 0},
+    "phases": {"type": "array", "items": {"type": "string"}},
+    "estimated_tokens": {"type": "integer", "minimum": 0},
+    "stale": {"type": "boolean"},
+    "updated_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}

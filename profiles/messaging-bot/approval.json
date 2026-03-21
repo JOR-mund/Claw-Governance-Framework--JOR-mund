@@ -1,0 +1,17 @@
+{
+  "profile": "messaging-bot",
+  "rules": [
+    {
+      "condition": "capability == read",
+      "approval": "none"
+    },
+    {
+      "condition": "capability == write",
+      "approval": "operator"
+    },
+    {
+      "condition": "capability == communicate",
+      "approval": "owner"
+    }
+  ]
+}

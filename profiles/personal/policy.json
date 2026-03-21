@@ -1,0 +1,29 @@
+{
+  "profile": "personal",
+  "default_effect": "allow",
+  "rules": [
+    {
+      "capability": "read",
+      "effect": "allow",
+      "risk": "low"
+    },
+    {
+      "capability": "write",
+      "effect": "allow",
+      "risk": "low",
+      "postcheck": true
+    },
+    {
+      "capability": "execute",
+      "effect": "require_approval",
+      "approval_level": "user",
+      "risk": "medium",
+      "postcheck": true
+    },
+    {
+      "capability": "communicate",
+      "effect": "allow",
+      "risk": "low"
+    }
+  ]
+}

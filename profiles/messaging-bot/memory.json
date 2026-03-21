@@ -1,0 +1,11 @@
+{
+  "profile": "messaging-bot",
+  "backend": "jsonl",
+  "sensitivity": "strict",
+  "ttl_defaults": {
+    "user": 30,
+    "project": 14,
+    "episodic": 3
+  },
+  "allow_inference_memory": false
+}

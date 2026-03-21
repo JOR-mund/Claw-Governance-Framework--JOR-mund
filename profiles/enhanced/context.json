@@ -1,0 +1,7 @@
+{
+  "profile": "enhanced",
+  "default_track": "deep",
+  "budget": "large",
+  "prefer_kinds": ["task_goal", "constraint", "execution_record", "project_memory"],
+  "semantic": true
+}

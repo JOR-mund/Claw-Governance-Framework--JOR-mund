@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillRegistry",
+  "type": "object",
+  "required": ["skills"],
+  "properties": {
+    "skills": {"type": "array", "items": {"$ref": "skill_manifest.schema.json"}}
+  }
+}

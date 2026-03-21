@@ -1,0 +1,27 @@
+{
+  "profile": "safe-local-assistant",
+  "rules": [
+    {
+      "capability": "read",
+      "effect": "allow",
+      "risk": "low"
+    },
+    {
+      "capability": "write",
+      "effect": "require_approval",
+      "approval_level": "operator",
+      "risk": "medium",
+      "postcheck": true
+    },
+    {
+      "capability": "execute",
+      "effect": "deny",
+      "risk": "critical"
+    },
+    {
+      "capability": "communicate",
+      "effect": "deny",
+      "risk": "critical"
+    }
+  ]
+}

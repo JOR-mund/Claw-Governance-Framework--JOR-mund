@@ -1,0 +1,20 @@
+[
+  {
+    "memory_id": "mem-user-1",
+    "memory_type": "user",
+    "content": "The user prefers concise technical summaries with explicit risk notes.",
+    "tags": ["style", "preference"],
+    "source_refs": ["user://preference/1"],
+    "confidence": "high",
+    "sensitivity": "normal"
+  },
+  {
+    "memory_id": "mem-project-1",
+    "memory_type": "project",
+    "content": "Project Falcon keeps all mutable assets under workspace/falcon/ and forbids writes outside that scope.",
+    "tags": ["falcon", "workspace", "policy"],
+    "source_refs": ["doc://project/falcon/1"],
+    "confidence": "high",
+    "sensitivity": "internal"
+  }
+]

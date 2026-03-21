@@ -1,0 +1,18 @@
+{
+  "records": [
+    {"memory_id": "m1", "memory_type": "project", "content": "Use guarded mode for deploys", "tags": ["deploy"]},
+    {"memory_id": "m2", "memory_type": "project", "content": "Use safe mode for deploys", "tags": ["deploy"]}
+  ],
+  "items": [
+    {"kind": "task_goal", "content": "Tighten deploy risk boundary", "priority": 5, "phases": ["understand", "authorize"], "token_estimate": 12},
+    {"kind": "history", "content": "Old unrelated conversation", "priority": 1, "phases": ["understand"], "token_estimate": 80},
+    {"kind": "constraint", "content": "Stay in workspace and require approval for execute", "priority": 4, "phases": ["authorize"], "token_estimate": 16}
+  ],
+  "state": {
+    "current_phase": "authorize",
+    "track": "deep",
+    "task_goal": "Tighten deploy risk boundary",
+    "constraints": {"approval": "required"}
+  },
+  "query_text": "deploy risk boundary"
+}

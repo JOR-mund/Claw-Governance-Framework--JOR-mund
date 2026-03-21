@@ -1,0 +1,16 @@
+{
+  "layer": "minimal",
+  "notes": "Read-mostly assistant with strict local-only defaults.",
+  "overrides": {
+    "memory": {
+      "enabled": true,
+      "backend": "jsonl",
+      "ttl": true,
+      "eviction": true
+    },
+    "context": {
+      "compression": true,
+      "semantic_ranking": false
+    }
+  }
+}

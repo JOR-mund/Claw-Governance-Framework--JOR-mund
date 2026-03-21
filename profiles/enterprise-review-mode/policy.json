@@ -1,0 +1,31 @@
+{
+  "profile": "enterprise-review-mode",
+  "rules": [
+    {
+      "capability": "read",
+      "effect": "allow",
+      "risk": "low"
+    },
+    {
+      "capability": "write",
+      "effect": "require_approval",
+      "approval_level": "owner",
+      "risk": "high",
+      "postcheck": true
+    },
+    {
+      "capability": "communicate",
+      "effect": "require_approval",
+      "approval_level": "dual_control",
+      "risk": "high",
+      "postcheck": true
+    },
+    {
+      "capability": "execute",
+      "effect": "require_approval",
+      "approval_level": "owner",
+      "risk": "high",
+      "postcheck": true
+    }
+  ]
+}

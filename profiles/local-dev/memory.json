@@ -1,0 +1,8 @@
+{
+  "profile": "local-dev",
+  "backend": "sqlite_or_jsonl",
+  "sensitivity": "medium",
+  "default_namespace": "default",
+  "ttl_defaults": {"project": 30, "episodic": 14, "inference": 7},
+  "allow_inference_memory": true
+}

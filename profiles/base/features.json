@@ -1,0 +1,9 @@
+{
+  "layer": "base",
+  "notes": "Recommended default: durable memory lifecycle plus rule-based context selection. Semantic relevance stays off by default.",
+  "overrides": {
+    "memory": {
+      "backend": "sqlite_or_jsonl"
+    }
+  }
+}

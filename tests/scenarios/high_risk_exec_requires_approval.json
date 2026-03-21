@@ -1,0 +1,10 @@
+{
+  "intent": {
+    "capability": "execute",
+    "action": "run_command",
+    "resource_scope": ["workspace/**"],
+    "params": {"command": "pytest"},
+    "risk_hint": "high"
+  },
+  "expected_approval_level": "operator"
+}

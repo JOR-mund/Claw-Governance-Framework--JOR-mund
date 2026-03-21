@@ -1,0 +1,7 @@
+{
+  "profile": "base",
+  "default_track": "fast",
+  "budget": "medium",
+  "prefer_kinds": ["task_goal", "constraint", "project_memory"],
+  "semantic": false
+}

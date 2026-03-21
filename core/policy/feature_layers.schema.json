@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CGF Feature Layers",
+  "type": "object",
+  "required": ["layer", "overrides"],
+  "properties": {
+    "layer": {
+      "type": "string",
+      "enum": ["minimal", "base", "enhanced"]
+    },
+    "notes": {"type": "string"},
+    "overrides": {
+      "type": "object",
+      "properties": {
+        "memory": {"type": "object"},
+        "context": {"type": "object"},
+        "semantic": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

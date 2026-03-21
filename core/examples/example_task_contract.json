@@ -1,0 +1,17 @@
+{
+  "goal": "Summarize test failures in the workspace",
+  "scope": {
+    "workspace_paths": [
+      "workspace/**"
+    ]
+  },
+  "constraints": {
+    "max_tool_calls": 3,
+    "max_budget_tokens": 12000
+  },
+  "acceptance_criteria": [
+    "cite evidence",
+    "stay within workspace"
+  ],
+  "risk_hint": "low"
+}

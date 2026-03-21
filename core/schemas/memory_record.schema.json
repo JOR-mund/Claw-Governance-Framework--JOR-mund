@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryRecord",
+  "type": "object",
+  "required": ["memory_id", "memory_type", "content", "source_refs", "confidence", "sensitivity"],
+  "properties": {
+    "memory_id": {"type": "string"},
+    "memory_type": {"type": "string", "enum": ["user", "project", "episodic", "inference"]},
+    "content": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+    "sensitivity": {"type": "string", "enum": ["normal", "internal", "secret", "credential"]},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}

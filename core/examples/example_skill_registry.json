@@ -1,0 +1,12 @@
+{
+  "skills": [
+    {
+      "skill_id": "safe-reader",
+      "name": "Safe Reader",
+      "version": "0.1.0",
+      "capabilities": ["read"],
+      "required_host_features": [],
+      "status": "enabled"
+    }
+  ]
+}

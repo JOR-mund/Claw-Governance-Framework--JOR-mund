@@ -1,0 +1,9 @@
+{
+  "host": "openclaw",
+  "cgf_capability_map": {
+    "fs.read": "read",
+    "fs.write": "write",
+    "exec.run": "execute",
+    "outbound.send": "communicate"
+  }
+}

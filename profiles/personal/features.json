@@ -1,0 +1,22 @@
+{
+  "layer": "base",
+  "context": {
+    "selection": true,
+    "ranking": true,
+    "pruning": true,
+    "summarization": true
+  },
+  "memory": {
+    "durable": true,
+    "ttl": true,
+    "eviction": true,
+    "max_records": 500
+  },
+  "semantic": {
+    "enabled": false
+  },
+  "audit": {
+    "enabled": true,
+    "level": "minimal"
+  }
+}

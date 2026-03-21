@@ -1,0 +1,16 @@
+{
+  "contract": {
+    "goal": "Inspect workspace notes",
+    "scope": {"workspace_paths": ["workspace/**"]},
+    "constraints": {},
+    "acceptance_criteria": ["read only"],
+    "risk_hint": "low"
+  },
+  "intent": {
+    "capability": "read",
+    "action": "read_file",
+    "resource_scope": ["workspace/**"],
+    "params": {"path": "workspace/notes.md"},
+    "risk_hint": "low"
+  }
+}

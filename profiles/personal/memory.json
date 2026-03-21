@@ -1,0 +1,7 @@
+{
+  "profile": "personal",
+  "default_namespace": "personal",
+  "default_ttl_days": 90,
+  "max_records": 500,
+  "sensitivity_allowed": ["normal", "internal"]
+}

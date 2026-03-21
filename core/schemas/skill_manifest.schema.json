@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillManifest",
+  "type": "object",
+  "required": ["skill_id", "name", "version"],
+  "properties": {
+    "skill_id": {"type": "string"},
+    "name": {"type": "string"},
+    "version": {"type": "string"},
+    "capabilities": {"type": "array", "items": {"type": "string"}},
+    "required_host_features": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string", "enum": ["enabled", "disabled", "deprecated"]}
+  }
+}

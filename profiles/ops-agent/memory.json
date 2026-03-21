@@ -1,0 +1,11 @@
+{
+  "profile": "ops-agent",
+  "backend": "sqlite_or_jsonl",
+  "sensitivity": "strict",
+  "ttl_defaults": {
+    "project": 60,
+    "episodic": 14,
+    "inference": 5
+  },
+  "allow_inference_memory": true
+}

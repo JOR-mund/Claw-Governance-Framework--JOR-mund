@@ -1,0 +1,9 @@
+{
+  "profile": "personal",
+  "levels": {
+    "none": { "auto_approve": true },
+    "user": { "auto_approve": false, "prompt": "Allow this action? [y/N]: " },
+    "operator": { "auto_approve": false, "prompt": "Allow this action? [y/N]: " }
+  },
+  "note": "In personal mode the user is the operator. 'operator' approval is treated identically to 'user' approval."
+}

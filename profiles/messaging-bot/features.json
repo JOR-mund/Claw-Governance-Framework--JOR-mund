@@ -1,0 +1,10 @@
+{
+  "layer": "base",
+  "notes": "Outbound communication profile with strong validation and shorter-lived memory.",
+  "overrides": {
+    "context": {
+      "compression": true,
+      "semantic_ranking": false
+    }
+  }
+}

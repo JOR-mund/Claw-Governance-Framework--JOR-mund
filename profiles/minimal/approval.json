@@ -1,0 +1,8 @@
+{
+  "profile": "minimal",
+  "rules": [
+    {"condition": "capability == read", "approval": "none"},
+    {"condition": "capability == write", "approval": "never"},
+    {"condition": "capability == execute", "approval": "never"}
+  ]
+}

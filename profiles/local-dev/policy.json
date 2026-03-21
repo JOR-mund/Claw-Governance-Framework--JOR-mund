@@ -1,0 +1,17 @@
+{
+  "profile": "local-dev",
+  "rules": [
+    {
+      "capability": "read",
+      "effect": "allow",
+      "risk": "low"
+    },
+    {
+      "capability": "execute",
+      "effect": "require_approval",
+      "approval_level": "operator",
+      "risk": "high",
+      "postcheck": true
+    }
+  ]
+}

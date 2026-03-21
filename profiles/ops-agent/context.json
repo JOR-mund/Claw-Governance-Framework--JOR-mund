@@ -1,0 +1,13 @@
+{
+  "profile": "ops-agent",
+  "default_track": "deep",
+  "budget": "large",
+  "prefer_kinds": [
+    "task_goal",
+    "constraint",
+    "approval_state",
+    "execution_record",
+    "recent_evidence"
+  ],
+  "semantic": true
+}

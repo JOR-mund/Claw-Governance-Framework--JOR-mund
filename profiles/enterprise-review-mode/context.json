@@ -1,0 +1,13 @@
+{
+  "profile": "enterprise-review-mode",
+  "default_track": "deep",
+  "budget": "large",
+  "prefer_kinds": [
+    "task_goal",
+    "constraint",
+    "approval_state",
+    "policy_decision",
+    "recent_evidence"
+  ],
+  "semantic": true
+}

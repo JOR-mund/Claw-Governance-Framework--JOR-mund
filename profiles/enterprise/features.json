@@ -1,0 +1,8 @@
+{
+  "layer": "enhanced",
+  "notes": "Enterprise governance profile with durable memory, stricter approvals, and richer context controls.",
+  "overrides": {
+    "memory": {"backend": "sqlite_or_jsonl"},
+    "semantic": {"provider": "adapter"}
+  }
+}
