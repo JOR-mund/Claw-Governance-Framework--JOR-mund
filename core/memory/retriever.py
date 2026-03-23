@@ -1,7 +1,6 @@
 from __future__ import annotations
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Protocol
 from .models import MemoryQuery
-from typing import Protocol
 
 
 class SearchableMemoryStore(Protocol):
@@ -19,6 +18,7 @@ def retrieve_memory(
     required_tags: List[str] | None = None,
     max_results: int = 5,
     allowed_sensitivity: set[str] | None = None,
+    namespace: Optional[str] = None,
 ) -> Dict[str, Any]:
     allowed = allowed_sensitivity or DEFAULT_ALLOWED_SENSITIVITY
     query = MemoryQuery(
@@ -26,6 +26,7 @@ def retrieve_memory(
         memory_types=memory_types or [],
         required_tags=required_tags or [],
         max_results=max_results,
+        namespace=namespace,
     )
     results = [record for record in store.search(query) if record.sensitivity in allowed]
     return {

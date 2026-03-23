@@ -13,8 +13,15 @@ class InMemoryMemoryStore:
         prepared = apply_default_ttl(record)
         self._records.append(prepared)
 
-    def list_all(self) -> List[MemoryRecord]:
-        return list(self._records)
+    def list_all(self, namespace: str | None = None) -> List[MemoryRecord]:
+        """Return all non-expired records, optionally filtered by *namespace*."""
+        now_iso = datetime.now(timezone.utc).isoformat()
+        if namespace is None:
+            return [r for r in self._records if not is_memory_expired(r, now_iso=now_iso)]
+        return [
+            r for r in self._records
+            if r.namespace == namespace and not is_memory_expired(r, now_iso=now_iso)
+        ]
 
     def search(self, query: MemoryQuery) -> List[MemoryRecord]:
         terms = [term.lower() for term in query.query.split() if term.strip()]
@@ -31,8 +38,10 @@ class InMemoryMemoryStore:
             score = sum(1 for term in terms if term in haystack)
             if terms and score == 0:
                 continue
-            record.last_accessed_at = now_iso
-            filtered.append((score, record))
+            # Use a shallow copy to avoid mutating the stored record in-place
+            import dataclasses as _dc
+            updated = _dc.replace(record, last_accessed_at=now_iso)
+            filtered.append((score, updated))
         filtered.sort(key=lambda item: (item[0], len(item[1].source_refs)), reverse=True)
         return [record for _, record in filtered[: query.max_results]]
 

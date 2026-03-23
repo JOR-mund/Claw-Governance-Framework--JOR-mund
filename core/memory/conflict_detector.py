@@ -8,9 +8,17 @@ from .models import MemoryRecord
 
 FACT_TYPES = {'user', 'project', 'task'}
 
+# Ordered weight map so that medium confidence correctly outranks low
+# (previously only 'high' was distinguished, causing low+newer to beat medium+older)
+_CONFIDENCE_RANK: Dict[str, int] = {'high': 2, 'medium': 1, 'low': 0}
+
 
 def _norm(text: str) -> str:
     return ' '.join(text.lower().split())
+
+
+def _confidence_rank(record: MemoryRecord) -> int:
+    return _CONFIDENCE_RANK.get(record.confidence, 0)
 
 
 def detect_memory_conflicts(records: List[MemoryRecord]) -> List[Dict[str, object]]:
@@ -42,6 +50,47 @@ def detect_memory_conflicts(records: List[MemoryRecord]) -> List[Dict[str, objec
                     'tags': list(tags),
                 }
             )
+
+    # ── Cross-tag semantic overlap detection ──────────────────────────────
+    # Records with *different* tag sets but highly overlapping content tokens
+    # represent the most common real-world conflict scenario that pure
+    # tag-equality matching silently misses (e.g. two notes about the same
+    # topic written with slightly different labels).
+
+    def _token_set(text: str) -> frozenset:
+        """Return meaningful tokens (length > 2) from *text* as a frozenset."""
+        return frozenset(w for w in text.lower().split() if len(w) > 2)
+
+    def _jaccard(a: frozenset, b: frozenset) -> float:
+        if not a and not b:
+            return 1.0
+        union = a | b
+        return len(a & b) / len(union) if union else 0.0
+
+    # Collect all records once; only compare *across* different tag groups to
+    # avoid re-flagging pairs already handled by the same-tag loop above.
+    all_groups = list(by_tags.values())
+    seen_pairs: set = set()
+    for i, g1 in enumerate(all_groups):
+        for g2 in all_groups[i + 1:]:
+            for r1 in g1:
+                for r2 in g2:
+                    pair_key = tuple(sorted((r1.memory_id, r2.memory_id)))
+                    if pair_key in seen_pairs:
+                        continue
+                    seen_pairs.add(pair_key)
+                    if _jaccard(_token_set(r1.content), _token_set(r2.content)) >= 0.6:
+                        conflicts.append(
+                            {
+                                'kind': 'semantic_overlap',
+                                'records': [r1.memory_id, r2.memory_id],
+                                'tags': [
+                                    list(sorted(r1.tags)),
+                                    list(sorted(r2.tags)),
+                                ],
+                            }
+                        )
+
     return conflicts
 
 
@@ -59,11 +108,16 @@ def reconcile_memory_records(records: List[MemoryRecord]) -> Dict[str, object]:
                     suppress_ids.add(record.memory_id)
         elif conflict['kind'] == 'content_conflict':
             facts = [r for r in involved if r.memory_type in FACT_TYPES]
-            if facts:
-                winner = sorted(facts, key=lambda r: (r.confidence == 'high', r.updated_at or '', r.created_at or ''), reverse=True)[0]
-                for record in involved:
-                    if record.memory_id != winner.memory_id and record.memory_type in FACT_TYPES:
-                        suppress_ids.add(record.memory_id)
+            candidates = facts if facts else involved
+            # Sort by confidence rank (high > medium > low), then by recency
+            winner = sorted(
+                candidates,
+                key=lambda r: (_confidence_rank(r), r.updated_at or '', r.created_at or ''),
+                reverse=True,
+            )[0]
+            for record in candidates:
+                if record.memory_id != winner.memory_id:
+                    suppress_ids.add(record.memory_id)
 
     for record in records:
         if record.memory_id in suppress_ids:
