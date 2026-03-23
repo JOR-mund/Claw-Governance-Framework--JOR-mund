@@ -1,6 +1,6 @@
 [project]
 name = "cgf-claw-framework"
-version = "0.1.0"
+version = "0.4.0"
 description = "Host-agnostic governance framework for Claw-based local agents"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,6 +20,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/JOR-mund/cgf-claw-framework"
 Issues = "https://github.com/JOR-mund/cgf-claw-framework/issues"
+
+[project.scripts]
+cgf-init = "cgf_init:main"
 
 [tool.unittest]
 start-dir = "tests"

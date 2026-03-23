@@ -12,7 +12,7 @@ class TestRepositoryShape(unittest.TestCase):
             ROOT / 'core' / 'policy',
             ROOT / 'adapters' / 'openclaw',
             ROOT / 'adapters' / 'qclaw',
-            ROOT / 'profiles' / 'local-dev',
+            ROOT / 'profiles' / 'personal',
             ROOT / 'profiles' / 'safe-local-assistant',
             ROOT / 'tests',
             ROOT / 'core' / 'skills',

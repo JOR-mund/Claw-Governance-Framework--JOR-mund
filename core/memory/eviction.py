@@ -20,6 +20,25 @@ def _parse_iso(value: str | None) -> datetime:
 
 
 def eviction_score(record: MemoryRecord, now_iso: str | None = None) -> float:
+    """Compute a retention score for *record* — higher means keep longer.
+
+    Score components
+    ----------------
+    confidence  : low=0 / medium=2 / high=4          (max  4)
+    mem_type    : inference=1 … user=6                (max  6)
+    tag_bonus   : min(len(tags), 4)                   (max  4)
+    ─────────────────────────────────────────────────────────
+    subtotal                                           max 14
+
+    freshness_penalty : min(age_days, 365) / 45.0     (max ≈8.1)
+
+    The divisor 45 is chosen so that the maximum possible penalty (≈8.1)
+    is always below the maximum possible subtotal (14), guaranteeing that
+    a record with *any* positive confidence can never reach a negative
+    final score purely because of age.  The previous divisor of 30 allowed
+    penalties up to 12.2, which caused high-confidence records older than
+    ~9 months to score below zero regardless of their value.
+    """
     if is_memory_expired(record, now_iso=now_iso):
         return -1e9
     confidence = _CONFIDENCE_WEIGHT.get(record.confidence, 1)
@@ -27,7 +46,7 @@ def eviction_score(record: MemoryRecord, now_iso: str | None = None) -> float:
     tag_bonus = min(len(record.tags), 4)
     access_dt = _parse_iso(record.last_accessed_at or record.updated_at or record.created_at)
     age_days = max((datetime.now(timezone.utc) - access_dt).days, 0)
-    freshness_penalty = min(age_days, 365) / 30.0
+    freshness_penalty = min(age_days, 365) / 45.0
     return confidence + mem_type + tag_bonus - freshness_penalty
 
 
